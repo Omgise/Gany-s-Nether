@@ -89,12 +89,13 @@ public class NetherWorldGen implements IWorldGenerator {
 								// Plants stay on the block they generate on: no netherrack / tilled
 								// netherrack is placed underneath any more. Vanilla netherrack and the
 								// nylium blocks from Et Futurum / Netherlicious are the accepted soils.
-								// No lava lake has to be nearby any more; the old rule made natural
-								// generation rare as soon as the nether floor is nylium.
+								// Only the glowing reed still needs lava next to its root (it is a reed);
+								// the other plants generate anywhere on those soils.
 								if (NetherSoil.isNaturalNetherSoil(soil))
 									switch (rand.nextInt(6)) {
 										case 0:
-											if (GanysNether.shouldGenerateGlowingReed) {
+											// Glowing reed keeps its lava-adjacent root rule.
+											if (GanysNether.shouldGenerateGlowingReed && hasLavaNearby(world, blockX, blockY - 1, blockZ)) {
 												world.setBlock(blockX, blockY, blockZ, ModBlocks.glowingReed);
 												if (rand.nextInt(10) == 5)
 													world.setBlock(blockX, blockY + 1, blockZ, ModBlocks.glowingReed);
@@ -142,6 +143,10 @@ public class NetherWorldGen implements IWorldGenerator {
 				if (world.isAirBlock(x, y, z) && world.isAirBlock(x, y + 1, z) && world.isAirBlock(x, y + 2, z))
 					return true;
 		return false;
+	}
+
+	private boolean hasLavaNearby(World world, int x, int y, int z) {
+		return world.getBlock(x + 1, y, z).getMaterial() == Material.lava || world.getBlock(x - 1, y, z).getMaterial() == Material.lava || world.getBlock(x, y, z + 1).getMaterial() == Material.lava || world.getBlock(x, y, z - 1).getMaterial() == Material.lava;
 	}
 
 	private void generateUndertakerWithRandomContents(World world, int x, int y, int z, Random rand) {

@@ -12,6 +12,7 @@ import ganymedes01.ganysnether.core.utils.Utils;
 import ganymedes01.ganysnether.lib.Strings;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockReed;
+import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.world.IBlockAccess;
@@ -58,7 +59,8 @@ public class GlowingReedCrop extends BlockReed implements IConfigurable {
 		else if (block == this)
 			return true;
 		boolean isBeach = NetherSoil.isNaturalNetherSoil(block) || block == Blocks.soul_sand;
-		return isBeach;
+		boolean hasLava = world.getBlock(x - 1, y - 1, z).getMaterial() == Material.lava || world.getBlock(x + 1, y - 1, z).getMaterial() == Material.lava || world.getBlock(x, y - 1, z - 1).getMaterial() == Material.lava || world.getBlock(x, y - 1, z + 1).getMaterial() == Material.lava;
+		return isBeach && hasLava;
 	}
 
 	@Override

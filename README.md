@@ -45,9 +45,10 @@ Now:
   underneath is vanilla netherrack or nylium.
 - All six generated plants accept nylium as soil (`canPlaceBlockOn` / `canBlockStay`), so they do
   not pop off after a neighbour update.
-- The old "lava lake nearby" requirement is gone from world generation *and* from the glowing
-  reed's own soil check: plants generate on any netherrack / nylium surface, and reeds no longer
-  pop off when their root is not next to lava.
+- The old "lava lake nearby" requirement is gone for the five non-reed plants: they generate on
+  any netherrack / nylium surface. The **glowing reed keeps it** (it is a reed): world generation
+  only places it next to lava, and its own `canPlaceBlockAt` still requires lava, so a reed
+  planted or generated away from lava drops off.
 - Player farming is unchanged: seeds still have to be planted on tilled netherrack (hoe +
   netherrack), and `TilledNetherrack` keeps its own lava-based wet/dry behaviour. Only
   world-generated plants live on natural soil.
@@ -59,6 +60,7 @@ Now:
   `Done!`, loads `ganysnether 1.8.4` with NEI/CodeChickenCore, no mod errors.
 - World-gen self-test (temporary class, removed before commit) prepared 8 nether chunks with
   **no lava anywhere**: four filled with synthetic nylium (one matched by registry name, one by
-  class name) and four with plain netherrack, then ran `NetherWorldGen` over them. Result: 7
-  plants, 3 on nylium, 4 on netherrack, **0 on tilled netherrack**, all `canBlockStay` true.
-  A glowing reed placed on netherrack without lava also keeps `canBlockStay` true.
+  class name) and four with plain netherrack, then ran `NetherWorldGen` over them. Result: 5
+  plants, 3 on nylium, 2 on netherrack, **0 on tilled netherrack**, all `canBlockStay` true and
+  **no glowing reed** placed. Reed rule checked separately: `canBlockStay` is false without
+  adjacent lava and true with it, on both netherrack and nylium.
