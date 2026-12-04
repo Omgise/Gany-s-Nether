@@ -4,6 +4,8 @@ import java.util.Locale;
 
 import ganymedes01.ganysnether.ModBlocks;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockGravel;
+import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 
 /**
@@ -54,5 +56,31 @@ public final class NetherSoil {
 
 	private static boolean containsNylium(String value) {
 		return value != null && value.toLowerCase(Locale.ROOT).contains("nylium");
+	}
+
+	/**
+	 * Soil of the glowing reed, mirroring Netherlicious' Infernal Reed: netherrack, nylium,
+	 * soul soil, gravel and anything with the rock material (blackstone, magma, nether brick,
+	 * plain stone, ...). No lava required.
+	 */
+	public static boolean isReedSoil(Block block) {
+		if (block == null)
+			return false;
+		if (block == Blocks.netherrack || block instanceof BlockGravel)
+			return true;
+		if (block.getMaterial() == Material.rock)
+			return true;
+		if (isNylium(block))
+			return true;
+
+		return contains(block, "soulsoil") || contains(block, "soul_soil") || contains(block, "blackstone") || contains(block, "magma");
+	}
+
+	private static boolean contains(Block block, String needle) {
+		return containsValue(Block.blockRegistry.getNameForObject(block), needle) || containsValue(block.getUnlocalizedName(), needle) || containsValue(block.getClass().getName(), needle);
+	}
+
+	private static boolean containsValue(String value, String needle) {
+		return value != null && value.toLowerCase(Locale.ROOT).contains(needle);
 	}
 }

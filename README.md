@@ -45,10 +45,10 @@ Now:
   underneath is vanilla netherrack or nylium.
 - All six generated plants accept nylium as soil (`canPlaceBlockOn` / `canBlockStay`), so they do
   not pop off after a neighbour update.
-- The old "lava lake nearby" requirement is gone for the five non-reed plants: they generate on
-  any netherrack / nylium surface. The **glowing reed keeps it** (it is a reed): world generation
-  only places it next to lava, and its own `canPlaceBlockAt` still requires lava, so a reed
-  planted or generated away from lava drops off.
+- The five soil crops generate on any netherrack / nylium surface, with no lava requirement.
+  The **glowing reed follows Netherlicious' Infernal Reed** instead: netherrack, nylium, soul
+  soil, gravel and any `Material.rock` block (stone, blackstone, magma, nether brick, ...) are
+  accepted, no lava is needed, and soul sand is no longer accepted (Infernal Reed rejects it too).
 - Player farming is unchanged: seeds still have to be planted on tilled netherrack (hoe +
   netherrack), and `TilledNetherrack` keeps its own lava-based wet/dry behaviour. Only
   world-generated plants live on natural soil.
@@ -60,7 +60,7 @@ Now:
   `Done!`, loads `ganysnether 1.8.4` with NEI/CodeChickenCore, no mod errors.
 - World-gen self-test (temporary class, removed before commit) prepared 8 nether chunks with
   **no lava anywhere**: four filled with synthetic nylium (one matched by registry name, one by
-  class name) and four with plain netherrack, then ran `NetherWorldGen` over them. Result: 5
-  plants, 3 on nylium, 2 on netherrack, **0 on tilled netherrack**, all `canBlockStay` true and
-  **no glowing reed** placed. Reed rule checked separately: `canBlockStay` is false without
-  adjacent lava and true with it, on both netherrack and nylium.
+  class name) and four with plain netherrack, then ran `NetherWorldGen` over them. Result: 7
+  plants (3 of them glowing reeds), 3 on nylium, 4 on netherrack, **0 on tilled netherrack**,
+  all `canBlockStay` true. Reed soil checks: netherrack / nylium / stone / gravel / nether brick
+  accepted, soul sand rejected — same set as Netherlicious' Infernal Reed.
