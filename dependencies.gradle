@@ -1,0 +1,20 @@
+/*
+ * Dependencies of the GTNH port.
+ *
+ * The upstream repository declared none at all (its ForgeGradle 1.2 build was probably
+ * never run outside the author's IDE), so every optional integration is listed here as
+ * compileOnly. They are only class-loaded at runtime when the matching mod is installed
+ * (see integration/ModIntegrator + each Integration#shouldIntegrate).
+ *
+ * Not listed any more: CraftGuide and MineFactoryReloaded. Neither mod is part of GTNH,
+ * their APIs are not on the GTNH maven, and keeping the classes would make the build
+ * require jars that cannot be resolved. The two integration classes were removed.
+ */
+dependencies {
+    compileOnly("com.github.GTNewHorizons:CodeChickenCore:1.5.2:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:NotEnoughItems:2.9.27-GTNH:dev") { transitive = false }
+    compileOnly("thaumcraft:Thaumcraft:1.7.10-4.2.3.5:dev") { transitive = false }
+
+    // Handy in the dev client, not a declared dependency of the published mod.
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.9.27-GTNH:dev")
+}

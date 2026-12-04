@@ -1,0 +1,58 @@
+package ganymedes01.ganysnether.core.utils;
+
+import java.util.Locale;
+
+import ganymedes01.ganysnether.ModBlocks;
+import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
+
+/**
+ * Gany's Nether
+ *
+ * Soil rules shared by the nether plants.
+ *
+ * In a GTNH setup the nether floor is not only vanilla netherrack: Et Futurum Requiem and
+ * Netherlicious both add nylium blocks (crimson / warped / foxfire / bubbling). Those are the
+ * 1.16 equivalent of "nether grass" and the plants are supposed to grow straight on them, so
+ * they count as natural soil together with plain netherrack.
+ *
+ * Both mods are optional and are not compile-time dependencies, therefore the nylium check is
+ * name based instead of a hard reference: Et Futurum registers a single "nylium" block with
+ * crimson/warped metadata, Netherlicious registers "CrimsonNylium", "WarpedNylium",
+ * "FoxfireNylium" and "BubblingNylium". All of them contain "nylium" in the registry name,
+ * the unlocalised name or the class name.
+ *
+ * @author ganymedes01
+ */
+public final class NetherSoil {
+
+	private NetherSoil() {
+	}
+
+	public static boolean isNylium(Block block) {
+		if (block == null)
+			return false;
+
+		return containsNylium(Block.blockRegistry.getNameForObject(block)) || containsNylium(block.getUnlocalizedName()) || containsNylium(block.getClass().getName());
+	}
+
+	/**
+	 * Netherrack or nylium: soil the plants can generate and keep growing on without any
+	 * help from the player.
+	 */
+	public static boolean isNaturalNetherSoil(Block block) {
+		return block == Blocks.netherrack || isNylium(block);
+	}
+
+	/**
+	 * Everything a nether crop can be placed on. Tilled netherrack is still the farmland
+	 * equivalent the hoe creates, the natural soils were added for world generation.
+	 */
+	public static boolean isPlantableSoil(Block block) {
+		return block == ModBlocks.tilledNetherrack || isNaturalNetherSoil(block);
+	}
+
+	private static boolean containsNylium(String value) {
+		return value != null && value.toLowerCase(Locale.ROOT).contains("nylium");
+	}
+}

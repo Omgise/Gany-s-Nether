@@ -3,7 +3,7 @@ package ganymedes01.ganysnether.blocks;
 import java.util.ArrayList;
 
 import ganymedes01.ganysnether.IConfigurable;
-import ganymedes01.ganysnether.ModBlocks;
+import ganymedes01.ganysnether.core.utils.NetherSoil;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.init.Items;
@@ -21,7 +21,7 @@ public abstract class NetherCrop extends BlockCrops implements IConfigurable {
 
 	@Override
 	protected boolean canPlaceBlockOn(Block block) {
-		return block == ModBlocks.tilledNetherrack;
+		return NetherSoil.isPlantableSoil(block);
 	}
 
 	@Override

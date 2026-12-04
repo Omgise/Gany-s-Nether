@@ -6,10 +6,12 @@ import cpw.mods.fml.common.IWorldGenerator;
 import ganymedes01.ganysnether.GanysNether;
 import ganymedes01.ganysnether.ModBlocks;
 import ganymedes01.ganysnether.ModItems;
+import ganymedes01.ganysnether.core.utils.NetherSoil;
 import ganymedes01.ganysnether.core.utils.Utils;
 import ganymedes01.ganysnether.lib.Reference;
 import ganymedes01.ganysnether.lib.Strings;
 import ganymedes01.ganysnether.tileentities.TileEntityUndertaker;
+import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -81,52 +83,54 @@ public class NetherWorldGen implements IWorldGenerator {
 
 					if (GanysNether.shouldGenerateCrops)
 						if (rand.nextInt(GanysNether.netherCropRate) == 0)
-							if (shouldGenerate(world, blockX, blockY, blockZ))
-								if (hasLavaNearby(world, blockX, blockY - 1, blockZ))
-									switch (rand.nextInt(6)) {
-										case 0:
-											if (GanysNether.shouldGenerateGlowingReed) {
-												world.setBlock(blockX, blockY - 1, blockZ, Blocks.netherrack);
-												world.setBlock(blockX, blockY, blockZ, ModBlocks.glowingReed);
-												if (rand.nextInt(10) == 5)
-													world.setBlock(blockX, blockY + 1, blockZ, ModBlocks.glowingReed);
-											}
-											return;
-										case 1:
-											if (GanysNether.shouldGenerateSpectreWheat) {
-												world.setBlock(blockX, blockY - 1, blockZ, ModBlocks.tilledNetherrack);
-												world.setBlock(blockX, blockY, blockZ, ModBlocks.spectreWheat, rand.nextInt(7), 2);
-											}
-											return;
-										case 2:
-											if (GanysNether.shouldGenerateQuarzBerryBush) {
-												world.setBlock(blockX, blockY - 1, blockZ, ModBlocks.tilledNetherrack);
-												world.setBlock(blockX, blockY, blockZ, ModBlocks.quarzBerryBush, rand.nextInt(7), 2);
-											}
-											return;
-										case 3:
-											if (GanysNether.shouldGenerateWitherShrub)
-												if (rand.nextInt(GanysNether.witherShrubRate) == 0) {
-													world.setBlock(blockX, blockY - 1, blockZ, ModBlocks.tilledNetherrack);
-													world.setBlock(blockX, blockY, blockZ, ModBlocks.witherShrub, rand.nextInt(6), 2);
-													world.setBlock(blockX, blockY + 1, blockZ, Blocks.glowstone);
+							if (shouldGenerate(world, blockX, blockY, blockZ)) {
+								Block soil = world.getBlock(blockX, blockY - 1, blockZ);
+
+								// Plants stay on the block they generate on: no netherrack / tilled
+								// netherrack is placed underneath any more. Vanilla netherrack and the
+								// nylium blocks from Et Futurum / Netherlicious are the accepted soils.
+								// Nylium also counts as a heat source, otherwise plants would only ever
+								// spawn next to a lava lake and never inside a 1.16 style nylium forest.
+								if (NetherSoil.isNaturalNetherSoil(soil))
+									if (hasLavaNearby(world, blockX, blockY - 1, blockZ) || NetherSoil.isNylium(soil))
+										switch (rand.nextInt(6)) {
+											case 0:
+												// Reeds still insist on lava next to their root (GlowingReedCrop
+												// checks that itself), so the nylium shortcut does not apply.
+												if (GanysNether.shouldGenerateGlowingReed && hasLavaNearby(world, blockX, blockY - 1, blockZ)) {
+													world.setBlock(blockX, blockY, blockZ, ModBlocks.glowingReed);
+													if (rand.nextInt(10) == 5)
+														world.setBlock(blockX, blockY + 1, blockZ, ModBlocks.glowingReed);
 												}
-											return;
-										case 4:
-											if (GanysNether.shouldGenerateBlazingCactoid) {
-												world.setBlock(blockX, blockY - 1, blockZ, Blocks.netherrack);
-												world.setBlock(blockX, blockY, blockZ, ModBlocks.blazingCactoid);
-												if (rand.nextInt(10) == 5)
-													world.setBlock(blockX, blockY + 1, blockZ, ModBlocks.blazingCactoid);
-											}
-											return;
-										case 5:
-											if (GanysNether.shouldGenerateHellBush) {
-												world.setBlock(blockX, blockY - 1, blockZ, ModBlocks.tilledNetherrack);
-												world.setBlock(blockX, blockY, blockZ, ModBlocks.hellBush, rand.nextInt(7), 2);
-											}
-											return;
-									}
+												return;
+											case 1:
+												if (GanysNether.shouldGenerateSpectreWheat)
+													world.setBlock(blockX, blockY, blockZ, ModBlocks.spectreWheat, rand.nextInt(7), 2);
+												return;
+											case 2:
+												if (GanysNether.shouldGenerateQuarzBerryBush)
+													world.setBlock(blockX, blockY, blockZ, ModBlocks.quarzBerryBush, rand.nextInt(7), 2);
+												return;
+											case 3:
+												if (GanysNether.shouldGenerateWitherShrub)
+													if (rand.nextInt(GanysNether.witherShrubRate) == 0) {
+														world.setBlock(blockX, blockY, blockZ, ModBlocks.witherShrub, rand.nextInt(6), 2);
+														world.setBlock(blockX, blockY + 1, blockZ, Blocks.glowstone);
+													}
+												return;
+											case 4:
+												if (GanysNether.shouldGenerateBlazingCactoid) {
+													world.setBlock(blockX, blockY, blockZ, ModBlocks.blazingCactoid);
+													if (rand.nextInt(10) == 5)
+														world.setBlock(blockX, blockY + 1, blockZ, ModBlocks.blazingCactoid);
+												}
+												return;
+											case 5:
+												if (GanysNether.shouldGenerateHellBush)
+													world.setBlock(blockX, blockY, blockZ, ModBlocks.hellBush, rand.nextInt(7), 2);
+												return;
+										}
+							}
 
 					if (GanysNether.shouldGenerateUndertakers)
 						if (rand.nextInt(GanysNether.undertakerRate) == 0)
