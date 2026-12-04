@@ -18,6 +18,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.common.ChestGenHooks;
 
@@ -89,9 +90,9 @@ public class NetherWorldGen implements IWorldGenerator {
 								// Plants stay on the block they generate on: no netherrack / tilled
 								// netherrack is placed underneath any more. Spectre wheat grows on
 								// netherrack or nylium, the bushes (quarz berry, hell bush, wither
-								// shrub) only on vanilla netherrack, the blazing cactoid only on
-								// netherrack next to lava, and the glowing reed follows Netherlicious'
-								// Infernal Reed soil list.
+								// shrub) only on vanilla netherrack in the Hell biome, the blazing
+								// cactoid only on netherrack next to lava in the Hell biome, and the
+								// glowing reed follows Netherlicious' Infernal Reed soil list.
 								boolean naturalSoil = NetherSoil.isNaturalNetherSoil(soil);
 								switch (rand.nextInt(6)) {
 									case 0:
@@ -106,11 +107,11 @@ public class NetherWorldGen implements IWorldGenerator {
 											world.setBlock(blockX, blockY, blockZ, ModBlocks.spectreWheat, rand.nextInt(7), 2);
 										return;
 									case 2:
-										if (GanysNether.shouldGenerateQuarzBerryBush && soil == Blocks.netherrack)
+										if (GanysNether.shouldGenerateQuarzBerryBush && soil == Blocks.netherrack && isHellBiome(world, blockX, blockZ))
 											world.setBlock(blockX, blockY, blockZ, ModBlocks.quarzBerryBush, rand.nextInt(7), 2);
 										return;
 									case 3:
-										if (GanysNether.shouldGenerateWitherShrub && soil == Blocks.netherrack)
+										if (GanysNether.shouldGenerateWitherShrub && soil == Blocks.netherrack && isHellBiome(world, blockX, blockZ))
 											if (rand.nextInt(GanysNether.witherShrubRate) == 0) {
 												world.setBlock(blockX, blockY, blockZ, ModBlocks.witherShrub, rand.nextInt(6), 2);
 												world.setBlock(blockX, blockY + 1, blockZ, Blocks.glowstone);
@@ -118,15 +119,15 @@ public class NetherWorldGen implements IWorldGenerator {
 										return;
 									case 4:
 										// Blazing cactoid keeps its original rule: it grows directly on
-										// netherrack and only next to lava (the ground is not replaced).
-										if (GanysNether.shouldGenerateBlazingCactoid && soil == Blocks.netherrack && hasLavaNearby(world, blockX, blockY - 1, blockZ)) {
+										// netherrack and only next to lava, in the Hell biome.
+										if (GanysNether.shouldGenerateBlazingCactoid && soil == Blocks.netherrack && isHellBiome(world, blockX, blockZ) && hasLavaNearby(world, blockX, blockY - 1, blockZ)) {
 											world.setBlock(blockX, blockY, blockZ, ModBlocks.blazingCactoid);
 											if (rand.nextInt(10) == 5)
 												world.setBlock(blockX, blockY + 1, blockZ, ModBlocks.blazingCactoid);
 										}
 										return;
 									case 5:
-										if (GanysNether.shouldGenerateHellBush && soil == Blocks.netherrack)
+										if (GanysNether.shouldGenerateHellBush && soil == Blocks.netherrack && isHellBiome(world, blockX, blockZ))
 											world.setBlock(blockX, blockY, blockZ, ModBlocks.hellBush, rand.nextInt(7), 2);
 										return;
 								}
@@ -149,6 +150,14 @@ public class NetherWorldGen implements IWorldGenerator {
 
 	private boolean hasLavaNearby(World world, int x, int y, int z) {
 		return world.getBlock(x + 1, y, z).getMaterial() == Material.lava || world.getBlock(x - 1, y, z).getMaterial() == Material.lava || world.getBlock(x, y, z + 1).getMaterial() == Material.lava || world.getBlock(x, y, z - 1).getMaterial() == Material.lava;
+	}
+
+	static boolean isHellBiome(BiomeGenBase biome) {
+		return biome == BiomeGenBase.hell || biome != null && "Hell".equals(biome.biomeName);
+	}
+
+	private boolean isHellBiome(World world, int x, int z) {
+		return isHellBiome(world.getBiomeGenForCoords(x, z));
 	}
 
 	private void generateUndertakerWithRandomContents(World world, int x, int y, int z, Random rand) {

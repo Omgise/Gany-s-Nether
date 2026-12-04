@@ -45,9 +45,12 @@ Now:
 - Soil per plant (used by world generation and by the plant's own `canPlaceBlockOn` /
   `canBlockStay`, so nothing pops off after a neighbour update):
   - **spectre wheat** — vanilla netherrack or nylium;
-  - **quarz berry bush, hell bush, wither shrub** — vanilla netherrack only;
-  - **blazing cactoid** — vanilla netherrack only, and only when lava is next to it (the original
-    rule, except that the ground is no longer replaced with netherrack);
+  - **quarz berry bush, hell bush, wither shrub** — vanilla netherrack only, and only in the
+    `Hell` biome (`BiomeGenBase.hell`; modded nether biomes such as Crimson Forest / Basalt
+    Deltas / Soul Sand Valley are excluded);
+  - **blazing cactoid** — vanilla netherrack only, only in the `Hell` biome, and only when lava
+    is next to it (the original rule, except that the ground is no longer replaced with
+    netherrack);
   - **glowing reed** — Netherlicious' Infernal Reed rules: netherrack, nylium, soul soil, gravel
     and any `Material.rock` block (stone, blackstone, magma, nether brick, ...), no lava needed,
     soul sand rejected (Infernal Reed rejects it too).
@@ -68,5 +71,12 @@ Now:
   - plain netherrack with lava, 24 chunks: 17 plants including **2 blazing cactoids** and the
     three bush types;
   - no plant on tilled netherrack, no `canBlockStay` failure.
+- Biome self-test (temporary class, removed before commit): forced a chunk's biome array to
+  `Hell` vs `Plains` and ran the generator on netherrack:
+  - Hell, no lava: 8 plants, **4 bushes** (2 quarz, 2 hell), 2 spectre wheat, 2 reeds;
+  - Plains, no lava: 4 plants (spectre wheat + reed only), **0 bushes**;
+  - Hell, with lava: 22 plants, **7 blazing cactoids**, 7 bushes;
+  - Plains, with lava: 3 plants (spectre wheat + reed), **0 cactoids**;
+  - 0 `canBlockStay` failures.
 - Reed soil checks (separate run): netherrack / nylium / stone / gravel / nether brick accepted,
   soul sand rejected — same set as Netherlicious' Infernal Reed.
