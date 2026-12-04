@@ -54,6 +54,15 @@ public final class NetherSoil {
 		return block == ModBlocks.tilledNetherrack || isNaturalNetherSoil(block);
 	}
 
+	/**
+	 * Soil of the bushes (quarz berry bush, hell bush, wither shrub): they only generate on
+	 * vanilla netherrack and can still be farmed on tilled netherrack. Nylium is reserved for
+	 * the spectre wheat and the reed.
+	 */
+	public static boolean isBushSoil(Block block) {
+		return block == ModBlocks.tilledNetherrack || block == Blocks.netherrack;
+	}
+
 	private static boolean containsNylium(String value) {
 		return value != null && value.toLowerCase(Locale.ROOT).contains("nylium");
 	}

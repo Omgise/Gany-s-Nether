@@ -87,10 +87,11 @@ public class NetherWorldGen implements IWorldGenerator {
 								Block soil = world.getBlock(blockX, blockY - 1, blockZ);
 
 								// Plants stay on the block they generate on: no netherrack / tilled
-								// netherrack is placed underneath any more. The five soil crops grow on
-								// vanilla netherrack and on the nylium blocks from Et Futurum /
-								// Netherlicious; the glowing reed follows Netherlicious' Infernal Reed
-								// rule instead (its own soil list, no lava needed).
+								// netherrack is placed underneath any more. Spectre wheat grows on
+								// netherrack or nylium, the bushes (quarz berry, hell bush, wither
+								// shrub) only on vanilla netherrack, the blazing cactoid only on
+								// netherrack next to lava, and the glowing reed follows Netherlicious'
+								// Infernal Reed soil list.
 								boolean naturalSoil = NetherSoil.isNaturalNetherSoil(soil);
 								switch (rand.nextInt(6)) {
 									case 0:
@@ -105,25 +106,27 @@ public class NetherWorldGen implements IWorldGenerator {
 											world.setBlock(blockX, blockY, blockZ, ModBlocks.spectreWheat, rand.nextInt(7), 2);
 										return;
 									case 2:
-										if (GanysNether.shouldGenerateQuarzBerryBush && naturalSoil)
+										if (GanysNether.shouldGenerateQuarzBerryBush && soil == Blocks.netherrack)
 											world.setBlock(blockX, blockY, blockZ, ModBlocks.quarzBerryBush, rand.nextInt(7), 2);
 										return;
 									case 3:
-										if (GanysNether.shouldGenerateWitherShrub && naturalSoil)
+										if (GanysNether.shouldGenerateWitherShrub && soil == Blocks.netherrack)
 											if (rand.nextInt(GanysNether.witherShrubRate) == 0) {
 												world.setBlock(blockX, blockY, blockZ, ModBlocks.witherShrub, rand.nextInt(6), 2);
 												world.setBlock(blockX, blockY + 1, blockZ, Blocks.glowstone);
 											}
 										return;
 									case 4:
-										if (GanysNether.shouldGenerateBlazingCactoid && naturalSoil) {
+										// Blazing cactoid keeps its original rule: it grows directly on
+										// netherrack and only next to lava (the ground is not replaced).
+										if (GanysNether.shouldGenerateBlazingCactoid && soil == Blocks.netherrack && hasLavaNearby(world, blockX, blockY - 1, blockZ)) {
 											world.setBlock(blockX, blockY, blockZ, ModBlocks.blazingCactoid);
 											if (rand.nextInt(10) == 5)
 												world.setBlock(blockX, blockY + 1, blockZ, ModBlocks.blazingCactoid);
 										}
 										return;
 									case 5:
-										if (GanysNether.shouldGenerateHellBush && naturalSoil)
+										if (GanysNether.shouldGenerateHellBush && soil == Blocks.netherrack)
 											world.setBlock(blockX, blockY, blockZ, ModBlocks.hellBush, rand.nextInt(7), 2);
 										return;
 								}
@@ -142,6 +145,10 @@ public class NetherWorldGen implements IWorldGenerator {
 				if (world.isAirBlock(x, y, z) && world.isAirBlock(x, y + 1, z) && world.isAirBlock(x, y + 2, z))
 					return true;
 		return false;
+	}
+
+	private boolean hasLavaNearby(World world, int x, int y, int z) {
+		return world.getBlock(x + 1, y, z).getMaterial() == Material.lava || world.getBlock(x - 1, y, z).getMaterial() == Material.lava || world.getBlock(x, y, z + 1).getMaterial() == Material.lava || world.getBlock(x, y, z - 1).getMaterial() == Material.lava;
 	}
 
 	private void generateUndertakerWithRandomContents(World world, int x, int y, int z, Random rand) {

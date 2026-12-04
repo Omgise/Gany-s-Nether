@@ -41,14 +41,16 @@ Now:
   counts when its registry name, unlocalised name or class name contains `nylium`. That covers
   Et Futurum's single `etfuturum:nylium` block (crimson meta 0 / warped meta 1) and
   Netherlicious' `CrimsonNylium`, `WarpedNylium`, `FoxfireNylium` and `BubblingNylium`.
-- World generation never replaces the ground any more. Plants are placed only when the block
-  underneath is vanilla netherrack or nylium.
-- All six generated plants accept nylium as soil (`canPlaceBlockOn` / `canBlockStay`), so they do
-  not pop off after a neighbour update.
-- The five soil crops generate on any netherrack / nylium surface, with no lava requirement.
-  The **glowing reed follows Netherlicious' Infernal Reed** instead: netherrack, nylium, soul
-  soil, gravel and any `Material.rock` block (stone, blackstone, magma, nether brick, ...) are
-  accepted, no lava is needed, and soul sand is no longer accepted (Infernal Reed rejects it too).
+- World generation never replaces the ground any more; each plant stays on the block below it.
+- Soil per plant (used by world generation and by the plant's own `canPlaceBlockOn` /
+  `canBlockStay`, so nothing pops off after a neighbour update):
+  - **spectre wheat** — vanilla netherrack or nylium;
+  - **quarz berry bush, hell bush, wither shrub** — vanilla netherrack only;
+  - **blazing cactoid** — vanilla netherrack only, and only when lava is next to it (the original
+    rule, except that the ground is no longer replaced with netherrack);
+  - **glowing reed** — Netherlicious' Infernal Reed rules: netherrack, nylium, soul soil, gravel
+    and any `Material.rock` block (stone, blackstone, magma, nether brick, ...), no lava needed,
+    soul sand rejected (Infernal Reed rejects it too).
 - Player farming is unchanged: seeds still have to be planted on tilled netherrack (hoe +
   netherrack), and `TilledNetherrack` keeps its own lava-based wet/dry behaviour. Only
   world-generated plants live on natural soil.
@@ -58,9 +60,13 @@ Now:
 - `gradlew build` → `build/libs/ganysnether-1.8.4.jar` (`-dev` / `-sources` alongside).
 - Dedicated dev server (`gradlew runServer`, EULA goes to `run/server/eula.txt`): reaches
   `Done!`, loads `ganysnether 1.8.4` with NEI/CodeChickenCore, no mod errors.
-- World-gen self-test (temporary class, removed before commit) prepared 8 nether chunks with
-  **no lava anywhere**: four filled with synthetic nylium (one matched by registry name, one by
-  class name) and four with plain netherrack, then ran `NetherWorldGen` over them. Result: 7
-  plants (3 of them glowing reeds), 3 on nylium, 4 on netherrack, **0 on tilled netherrack**,
-  all `canBlockStay` true. Reed soil checks: netherrack / nylium / stone / gravel / nether brick
-  accepted, soul sand rejected — same set as Netherlicious' Infernal Reed.
+- World-gen self-test (temporary class, removed before commit), running `NetherWorldGen` over
+  prepared nether chunks:
+  - synthetic nylium chunks, 24 with and without lava: 6 plants, **0 bushes, 0 cactoid** — only
+    spectre wheat and glowing reed grow there;
+  - plain netherrack without lava, 12 chunks: 9 plants, **0 cactoid**, bushes present;
+  - plain netherrack with lava, 24 chunks: 17 plants including **2 blazing cactoids** and the
+    three bush types;
+  - no plant on tilled netherrack, no `canBlockStay` failure.
+- Reed soil checks (separate run): netherrack / nylium / stone / gravel / nether brick accepted,
+  soul sand rejected — same set as Netherlicious' Infernal Reed.

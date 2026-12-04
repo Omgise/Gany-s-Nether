@@ -6,7 +6,6 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.ganysnether.GanysNether;
 import ganymedes01.ganysnether.IConfigurable;
-import ganymedes01.ganysnether.core.utils.NetherSoil;
 import ganymedes01.ganysnether.core.utils.Utils;
 import ganymedes01.ganysnether.lib.ModSounds;
 import ganymedes01.ganysnether.lib.RenderIDs;
@@ -15,6 +14,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockCactus;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
+import net.minecraft.init.Blocks;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
@@ -70,7 +70,7 @@ public class BlazingCactoid extends BlockCactus implements IConfigurable {
 			return false;
 		else {
 			Block soil = world.getBlock(x, y - 1, z);
-			return NetherSoil.isNaturalNetherSoil(soil) || soil == this;
+			return soil == Blocks.netherrack || soil == this;
 		}
 	}
 

@@ -8,6 +8,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.ganysnether.GanysNether;
 import ganymedes01.ganysnether.ModItems;
 import ganymedes01.ganysnether.core.utils.InventoryUtils;
+import ganymedes01.ganysnether.core.utils.NetherSoil;
 import ganymedes01.ganysnether.core.utils.Utils;
 import ganymedes01.ganysnether.lib.RenderIDs;
 import ganymedes01.ganysnether.lib.Strings;
@@ -40,6 +41,11 @@ public class WitherShrub extends NetherCrop {
 		setTickRandomly(true);
 		setBlockBounds(0.375F, 0.0F, 0.375F, 0.625F, 0.25F, 0.625F);
 		setBlockName(Utils.getUnlocalisedName(Strings.Blocks.WITHER_SHRUB_NAME));
+	}
+
+	@Override
+	protected boolean canPlaceBlockOn(Block block) {
+		return NetherSoil.isBushSoil(block);
 	}
 
 	@Override

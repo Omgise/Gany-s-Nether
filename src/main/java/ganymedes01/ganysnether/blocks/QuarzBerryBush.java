@@ -4,8 +4,10 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.ganysnether.GanysNether;
 import ganymedes01.ganysnether.ModItems;
+import ganymedes01.ganysnether.core.utils.NetherSoil;
 import ganymedes01.ganysnether.core.utils.Utils;
 import ganymedes01.ganysnether.lib.Strings;
+import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.item.Item;
 import net.minecraft.util.IIcon;
@@ -30,8 +32,12 @@ public class QuarzBerryBush extends NetherCrop {
 	}
 
 	@Override
-	public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
-		float rate = 1 - (world.getBlockMetadata(x, y, z) + 1) * 2 / 16F;
+	protected boolean canPlaceBlockOn(Block block) {
+		return NetherSoil.isBushSoil(block);
+	}
+
+	@Override
+	public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {		float rate = 1 - (world.getBlockMetadata(x, y, z) + 1) * 2 / 16F;
 		setBlockBounds(rate / 2F, 0, rate / 2F, 1 - rate / 2F, 1 - rate, 1 - rate / 2F);
 	}
 
