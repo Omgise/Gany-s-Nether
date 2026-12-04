@@ -45,18 +45,20 @@ Now:
   underneath is vanilla netherrack or nylium.
 - All six generated plants accept nylium as soil (`canPlaceBlockOn` / `canBlockStay`), so they do
   not pop off after a neighbour update.
-- Nylium also counts as a heat source for world generation. Without this the plants would still
-  only appear next to a lava lake, which defeats the point of nylium forests.
+- The old "lava lake nearby" requirement is gone from world generation *and* from the glowing
+  reed's own soil check: plants generate on any netherrack / nylium surface, and reeds no longer
+  pop off when their root is not next to lava.
 - Player farming is unchanged: seeds still have to be planted on tilled netherrack (hoe +
-  netherrack), and tilled netherrack keeps its wet/dry behaviour. Only world-generated plants
-  live on natural soil.
+  netherrack), and `TilledNetherrack` keeps its own lava-based wet/dry behaviour. Only
+  world-generated plants live on natural soil.
 
 ### Verification
 
 - `gradlew build` → `build/libs/ganysnether-1.8.4.jar` (`-dev` / `-sources` alongside).
 - Dedicated dev server (`gradlew runServer`, EULA goes to `run/server/eula.txt`): reaches
   `Done!`, loads `ganysnether 1.8.4` with NEI/CodeChickenCore, no mod errors.
-- World-gen self-test (temporary class, removed before commit) prepared 8 nether chunks: four
-  filled with synthetic nylium (one matched by registry name, one by class name) and four with
-  netherrack + lava stripes, then ran `NetherWorldGen` over them. Result: 6 plants, 2 on nylium,
-  4 on netherrack, **0 on tilled netherrack**, all `canBlockStay` true.
+- World-gen self-test (temporary class, removed before commit) prepared 8 nether chunks with
+  **no lava anywhere**: four filled with synthetic nylium (one matched by registry name, one by
+  class name) and four with plain netherrack, then ran `NetherWorldGen` over them. Result: 7
+  plants, 3 on nylium, 4 on netherrack, **0 on tilled netherrack**, all `canBlockStay` true.
+  A glowing reed placed on netherrack without lava also keeps `canBlockStay` true.
