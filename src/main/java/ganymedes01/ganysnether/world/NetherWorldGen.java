@@ -98,8 +98,8 @@ public class NetherWorldGen implements IWorldGenerator {
 								// its root (it is a reed).
 								switch (rand.nextInt(6)) {
 									case 0:
-										// Netherlicious' soil list plus Gany's original lava-adjacent root rule.
-										if (GanysNether.shouldGenerateGlowingReed && hasLavaNearby(world, blockX, blockY - 1, blockZ) && ModBlocks.glowingReed.canPlaceBlockAt(world, blockX, blockY, blockZ)) {
+										// Netherlicious' soil list plus its lava / SpectralDew root rule.
+										if (GanysNether.shouldGenerateGlowingReed && ModBlocks.glowingReed.canPlaceBlockAt(world, blockX, blockY, blockZ)) {
 											world.setBlock(blockX, blockY, blockZ, ModBlocks.glowingReed);
 											if (rand.nextInt(10) == 5)
 												world.setBlock(blockX, blockY + 1, blockZ, ModBlocks.glowingReed);

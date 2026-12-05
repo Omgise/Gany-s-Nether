@@ -10,7 +10,7 @@ Adds blocks and functionalities related to the Nether, such as melting blocks in
 GTNH port (`mc1.7` branch)
 --------------------------
 
-This fork (`Omgise/Gany-s-Nether`, branch `mc1.7`) is the 1.7.10 GTNH build. Port version **1.9.8**
+This fork (`Omgise/Gany-s-Nether`, branch `mc1.7`) is the 1.7.10 GTNH build. Port version **1.9.9**
 (upstream was 1.8.3); version is fixed in `gradle.properties`, it is not derived from git tags.
 
 ### Build environment
@@ -56,9 +56,10 @@ Now:
     is next to it (the original rule, except that the ground is no longer replaced with
     netherrack);
   - **glowing reed** — Netherlicious' Infernal Reed soil list (netherrack, nylium, **soul sand**,
-    soul soil, gravel and any `Material.rock` block) **plus the original lava-adjacent root
-    rule**: it only generates (and keeps standing) next to lava. The soil list follows
-    Netherlicious, the lava requirement stays Gany's.
+    soul soil, gravel and any `Material.rock` block) **plus its root rule**: it only generates
+    (and keeps standing) next to lava or Netherlicious' **SpectralDew** (matched by name, no
+    compile dependency). The soil list and the dew alternative follow Netherlicious; the
+    generation density stays Gany's (one placement check per chunk).
 - Player farming is unchanged except that the hoe now also tills **nylium** (Et Futurum /
   Netherlicious) into tilled netherrack, alongside vanilla netherrack. Seeds still have to be
   planted on tilled netherrack, and `TilledNetherrack` keeps its own lava-based wet/dry
@@ -99,9 +100,9 @@ A null-safety pass over the tile-entity blocks (`ExtendedSpawner`, `MagmaticCent
 
 ### Verification
 
-- `gradlew build` → `build/libs/ganysnether-1.9.8.jar` (`-dev` / `-sources` alongside).
+- `gradlew build` → `build/libs/ganysnether-1.9.9.jar` (`-dev` / `-sources` alongside).
 - Dedicated dev server (`gradlew runServer`, EULA goes to `run/server/eula.txt`): reaches
-  `Done!`, loads `ganysnether 1.9.8` with NEI/CodeChickenCore, no mod errors.
+  `Done!`, loads `ganysnether 1.9.9` with NEI/CodeChickenCore, no mod errors.
 - Rules self-test (temporary classes, removed before commit), running `NetherWorldGen` over
   prepared nether chunks with the chunk biome array forced to `Hell` or `Plains`:
   - Hell + netherrack: bushes generate, **0 spectre wheat**;
@@ -117,6 +118,9 @@ A null-safety pass over the tile-entity blocks (`ExtendedSpawner`, `MagmaticCent
 - Reed on soul sand test (separate run): soul sand counts as reed soil, `canPlaceBlockAt`
   returns true with lava next to the root and false without it; 24 soul-sand chunks produced
   5 reeds, all with `canBlockStay`.
+- Reed SpectralDew test (separate run): a synthetic `spectral_dew` block next to the root makes
+  `canPlaceBlockAt` true (same as lava) while nothing next to it returns false; 24 dew chunks
+  produced 4 reeds, all with `canBlockStay`.
 - Hoe test (separate run): a diamond hoe turned netherrack into tilled netherrack, turned nylium
   into tilled netherrack, and left stone untouched.
   - 0 `canBlockStay` failures.

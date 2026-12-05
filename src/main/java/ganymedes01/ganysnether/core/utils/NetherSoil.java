@@ -107,6 +107,14 @@ public final class NetherSoil {
 		return contains(block, "soulsoil") || contains(block, "soul_soil") || contains(block, "blackstone") || contains(block, "magma");
 	}
 
+	/**
+	 * Netherlicious' SpectralDew: the glowing reed accepts it next to its root as an alternative
+	 * to lava (matches Infernal Reed's canPlaceBlockAt). Matched by name, no compile dependency.
+	 */
+	public static boolean isSpectralDew(Block block) {
+		return block != null && (contains(block, "spectraldew") || contains(block, "spectral_dew"));
+	}
+
 	private static boolean contains(Block block, String needle) {
 		return containsValue(Block.blockRegistry.getNameForObject(block), needle) || containsValue(block.getUnlocalizedName(), needle) || containsValue(block.getClass().getName(), needle);
 	}

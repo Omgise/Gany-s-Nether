@@ -61,8 +61,14 @@ public class GlowingReedCrop extends BlockReed implements IConfigurable {
 			return false;
 
 		// It is a reed: like the original mod (and like sugar cane next to water) it needs lava
-		// next to its root, on top of Netherlicious' soil list.
-		return world.getBlock(x - 1, y - 1, z).getMaterial() == Material.lava || world.getBlock(x + 1, y - 1, z).getMaterial() == Material.lava || world.getBlock(x, y - 1, z - 1).getMaterial() == Material.lava || world.getBlock(x, y - 1, z + 1).getMaterial() == Material.lava;
+		// next to its root, on top of Netherlicious' soil list. Netherlicious' SpectralDew counts
+		// as an alternative, matching its Infernal Reed.
+		return isLavaOrSpectralDew(world, x - 1, y - 1, z) || isLavaOrSpectralDew(world, x + 1, y - 1, z) || isLavaOrSpectralDew(world, x, y - 1, z - 1) || isLavaOrSpectralDew(world, x, y - 1, z + 1);
+	}
+
+	private static boolean isLavaOrSpectralDew(World world, int x, int y, int z) {
+		Block block = world.getBlock(x, y, z);
+		return block.getMaterial() == Material.lava || NetherSoil.isSpectralDew(block);
 	}
 
 	@Override
