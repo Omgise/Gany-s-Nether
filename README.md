@@ -47,7 +47,7 @@ Now:
   - **spectre wheat** — only in the `Hell` biome or a soul-themed nether biome (biome name or
     class name contains `soul`, e.g. Et Futurum / Netherlicious `Soul Sand Valley`). Soil:
     Netherlicious' Abyssal Oat soils (nylium, soul farmland, BoP overgrown netherrack) plus
-    **soul sand / soul soil** for the soul biomes; plain netherrack is rejected, and tilled
+    **soul soil only** — soul sand is rejected; plain netherrack is rejected too, and tilled
     netherrack still works for player farming;
   - **quarz berry bush, hell bush, wither shrub** — vanilla netherrack only, and only in the
     `Hell` biome (`BiomeGenBase.hell`; modded nether biomes such as Crimson Forest / Basalt
@@ -107,9 +107,9 @@ A null-safety pass over the tile-entity blocks (`ExtendedSpawner`, `MagmaticCent
   - Hell + netherrack + lava: **blazing cactoids** and bushes generate, **0 spectre wheat**;
   - Plains + netherrack: **0 bushes, 0 cactoid, 0 wheat**;
   - Hell + nylium / soul farmland / overgrown netherrack: **spectre wheat** generates;
-- Spectre wheat biome test (separate run, synthetic `Soul Sand Valley` biome): soul biome +
-  soul sand produced **1 wheat**; Plains + soul sand produced **0**; Hell + soul sand produced
-  **1**; 0 `canBlockStay` failures.
+- Spectre wheat biome test (separate run, synthetic `Soul Sand Valley` biome): soul valley +
+  soul soil produced **3 wheat**, soul valley + soul sand **0**, Plains + soul soil **0**,
+  Hell + soul soil **3**; 0 `canBlockStay` failures.
   - 0 `canBlockStay` failures.
 - Reed lava test (separate run): `canPlaceBlockAt` is false without adjacent lava and true with
   it; 24 no-lava chunks produced **0 reeds**, 24 lava chunks produced **4 reeds**.
