@@ -46,12 +46,4 @@ public abstract class NetherCrop extends BlockCrops implements IConfigurable {
 			if (world.rand.nextInt(30) == 15)
 				dropBlockAsItem(world, x, y, z, new ItemStack(Items.rotten_flesh));
 	}
-
-	@Override
-	public void func_149863_m(World world, int x, int y, int z) {
-		int meta = world.getBlockMetadata(x, y, z);
-
-		if (meta < 7)
-			world.setBlockMetadataWithNotify(x, y, z, ++meta, 3);
-	}
 }

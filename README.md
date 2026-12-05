@@ -61,6 +61,20 @@ Now:
   netherrack), and `TilledNetherrack` keeps its own lava-based wet/dry behaviour. Only
   world-generated plants live on natural soil.
 
+### Undertaker
+
+World generation used to accept any non-air, non-lava block as ground (`fire` included), so a
+coffin could be placed on top of a fire block and appear to float one block above the
+netherrack. It now requires a solid top face (`World.isSideSolid(..., UP)`), so it only spawns on
+real ground.
+
+### Bone meal
+
+Normal bone meal now grows the nether crops (spectre wheat, quarz berry bush, hell bush, wither
+shrub) through the vanilla `IGrowable` path, adding 2-5 growth stages per use like wheat; weeping
+pods grow one stage like cocoa. `LivingSoul` keeps its old one-stage behaviour. Before this the
+`BonemealOnNetherCrops` handler cancelled every bone meal event, so bone meal did nothing at all.
+
 ### Verification
 
 - `gradlew build` → `build/libs/ganysnether-1.8.4.jar` (`-dev` / `-sources` alongside).
@@ -77,3 +91,9 @@ Now:
   it; 24 no-lava chunks produced **0 reeds**, 24 lava chunks produced **4 reeds**.
 - Reed soil checks (separate run): netherrack / nylium / stone / gravel / nether brick accepted,
   soul sand rejected — same set as Netherlicious' Infernal Reed.
+- Undertaker test (separate run): fire is not a solid top face, netherrack is; with
+  `undertakerRate = 1`, 128 netherrack columns produced **128 coffins**, the 128 fire columns
+  produced **0**.
+- Bone meal test (separate run): on a stage-0 spectre wheat, normal bone meal returned true,
+  consumed the item and advanced the crop to stage 5; `LivingSoul` still advanced exactly one
+  stage; a fully grown crop refused bone meal and the item was not consumed.

@@ -21,6 +21,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.common.ChestGenHooks;
+import net.minecraftforge.common.util.ForgeDirection;
 
 /**
  * Gany's Nether
@@ -137,7 +138,10 @@ public class NetherWorldGen implements IWorldGenerator {
 
 					if (GanysNether.shouldGenerateUndertakers)
 						if (rand.nextInt(GanysNether.undertakerRate) == 0)
-							if (shouldGenerate(world, blockX, blockY, blockZ))
+							// The coffin has to stand on a real block. shouldGenerate only rejects air
+							// and lava, so fire (and plants) used to count as "ground" and left the
+							// coffin hovering one block above the netherrack.
+							if (shouldGenerate(world, blockX, blockY, blockZ) && world.isSideSolid(blockX, blockY - 1, blockZ, ForgeDirection.UP))
 								generateUndertakerWithRandomContents(world, blockX, blockY, blockZ, rand);
 				}
 	}
