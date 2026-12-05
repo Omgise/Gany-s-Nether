@@ -10,7 +10,7 @@ Adds blocks and functionalities related to the Nether, such as melting blocks in
 GTNH port (`mc1.7` branch)
 --------------------------
 
-This fork (`Omgise/Gany-s-Nether`, branch `mc1.7`) is the 1.7.10 GTNH build. Port version **1.9.1**
+This fork (`Omgise/Gany-s-Nether`, branch `mc1.7`) is the 1.7.10 GTNH build. Port version **1.9.2**
 (upstream was 1.8.3); version is fixed in `gradle.properties`, it is not derived from git tags.
 
 ### Build environment
@@ -47,8 +47,8 @@ Now:
   - **spectre wheat** — only in the `Hell` biome or a soul-themed nether biome (biome name or
     class name contains `soul`, e.g. Et Futurum / Netherlicious `Soul Sand Valley`). Soil:
     Netherlicious' Abyssal Oat soils (nylium, soul farmland, BoP overgrown netherrack) plus
-    **soul soil only** — soul sand is rejected; plain netherrack is rejected too, and tilled
-    netherrack still works for player farming;
+    **soul sand and soul soil**; plain netherrack is rejected, and tilled netherrack still works
+    for player farming;
   - **quarz berry bush, hell bush, wither shrub** — vanilla netherrack only, and only in the
     `Hell` biome (`BiomeGenBase.hell`; modded nether biomes such as Crimson Forest / Basalt
     Deltas / Soul Sand Valley are excluded);
@@ -98,9 +98,9 @@ A null-safety pass over the tile-entity blocks (`ExtendedSpawner`, `MagmaticCent
 
 ### Verification
 
-- `gradlew build` → `build/libs/ganysnether-1.9.1.jar` (`-dev` / `-sources` alongside).
+- `gradlew build` → `build/libs/ganysnether-1.9.2.jar` (`-dev` / `-sources` alongside).
 - Dedicated dev server (`gradlew runServer`, EULA goes to `run/server/eula.txt`): reaches
-  `Done!`, loads `ganysnether 1.9.1` with NEI/CodeChickenCore, no mod errors.
+  `Done!`, loads `ganysnether 1.9.2` with NEI/CodeChickenCore, no mod errors.
 - Rules self-test (temporary classes, removed before commit), running `NetherWorldGen` over
   prepared nether chunks with the chunk biome array forced to `Hell` or `Plains`:
   - Hell + netherrack: bushes generate, **0 spectre wheat**;
@@ -108,8 +108,8 @@ A null-safety pass over the tile-entity blocks (`ExtendedSpawner`, `MagmaticCent
   - Plains + netherrack: **0 bushes, 0 cactoid, 0 wheat**;
   - Hell + nylium / soul farmland / overgrown netherrack: **spectre wheat** generates;
 - Spectre wheat biome test (separate run, synthetic `Soul Sand Valley` biome): soul valley +
-  soul soil produced **3 wheat**, soul valley + soul sand **0**, Plains + soul soil **0**,
-  Hell + soul soil **3**; 0 `canBlockStay` failures.
+  soul sand **3 wheat**, soul valley + soul soil **3**, Plains + soul sand **0**, Hell + soul
+  sand **3**; 0 `canBlockStay` failures.
   - 0 `canBlockStay` failures.
 - Reed lava test (separate run): `canPlaceBlockAt` is false without adjacent lava and true with
   it; 24 no-lava chunks produced **0 reeds**, 24 lava chunks produced **4 reeds**.
