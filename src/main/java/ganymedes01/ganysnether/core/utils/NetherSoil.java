@@ -65,9 +65,8 @@ public final class NetherSoil {
 
 	/**
 	 * Generation soil of the spectre wheat: Netherlicious' Abyssal Oat soils (nylium, soul
-	 * farmland, overgrown netherrack) plus soul sand / soul soil, and basalt / blackstone so it
-	 * also grows in the crimson forest, soul sand valley and basalt deltas. Plain netherrack is
-	 * accepted by the world generator separately.
+	 * farmland, overgrown netherrack) plus soul sand and soul soil. Plain netherrack is accepted
+	 * by the world generator separately. Basalt / blackstone are deliberately not included.
 	 */
 	public static boolean isOatSoil(Block block) {
 		if (block == null)
@@ -75,7 +74,7 @@ public final class NetherSoil {
 		if (block == Blocks.soul_sand || isNylium(block))
 			return true;
 
-		return contains(block, "basalt") || contains(block, "blackstone") || contains(block, "soulsoil") || contains(block, "soul_soil") || contains(block, "soulfarmland") || contains(block, "soul_farmland") || contains(block, "overgrownnetherrack") || contains(block, "overgrown_netherrack");
+		return contains(block, "soulsoil") || contains(block, "soul_soil") || contains(block, "soulfarmland") || contains(block, "soul_farmland") || contains(block, "overgrownnetherrack") || contains(block, "overgrown_netherrack");
 	}
 
 	/**

@@ -10,7 +10,7 @@ Adds blocks and functionalities related to the Nether, such as melting blocks in
 GTNH port (`mc1.7` branch)
 --------------------------
 
-This fork (`Omgise/Gany-s-Nether`, branch `mc1.7`) is the 1.7.10 GTNH build. Port version **1.9.6**
+This fork (`Omgise/Gany-s-Nether`, branch `mc1.7`) is the 1.7.10 GTNH build. Port version **1.9.7**
 (upstream was 1.8.3); version is fixed in `gradle.properties`, it is not derived from git tags.
 
 ### Build environment
@@ -45,11 +45,10 @@ Now:
 - Soil per plant (used by world generation and by the plant's own `canPlaceBlockOn` /
   `canBlockStay`, so nothing pops off after a neighbour update):
   - **spectre wheat** — any nether biome (`Hell`, Et Futurum / Netherlicious Crimson Forest,
-    Warped Forest, Basalt Deltas, Soul Sand Valley, ...). Soil: nylium, Netherlicious' soul
-    farmland, BoP overgrown netherrack, soul sand, soul soil, basalt, blackstone, and plain
-    netherrack; tilled netherrack still works for player farming. World-generated spectre wheat
-    is placed **mature (stage 7)**, so it can be harvested right away instead of dropping only
-    seeds;
+    Warped Forest, Soul Sand Valley, ...), wherever the soil matches. Soil: nylium, Netherlicious'
+    soul farmland, BoP overgrown netherrack, soul sand, soul soil, and plain netherrack; basalt /
+    blackstone are **not** soil; tilled netherrack still works for player farming. Generated
+    mature (stage 7), so it can be harvested right away;
   - **quarz berry bush, hell bush, wither shrub** — vanilla netherrack only, and only in the
     `Hell` biome (`BiomeGenBase.hell`; modded nether biomes such as Crimson Forest / Basalt
     Deltas / Soul Sand Valley are excluded);
@@ -100,9 +99,9 @@ A null-safety pass over the tile-entity blocks (`ExtendedSpawner`, `MagmaticCent
 
 ### Verification
 
-- `gradlew build` → `build/libs/ganysnether-1.9.6.jar` (`-dev` / `-sources` alongside).
+- `gradlew build` → `build/libs/ganysnether-1.9.7.jar` (`-dev` / `-sources` alongside).
 - Dedicated dev server (`gradlew runServer`, EULA goes to `run/server/eula.txt`): reaches
-  `Done!`, loads `ganysnether 1.9.6` with NEI/CodeChickenCore, no mod errors.
+  `Done!`, loads `ganysnether 1.9.7` with NEI/CodeChickenCore, no mod errors.
 - Rules self-test (temporary classes, removed before commit), running `NetherWorldGen` over
   prepared nether chunks with the chunk biome array forced to `Hell` or `Plains`:
   - Hell + netherrack: bushes generate, **0 spectre wheat**;
@@ -110,8 +109,9 @@ A null-safety pass over the tile-entity blocks (`ExtendedSpawner`, `MagmaticCent
   - Plains + netherrack: **0 bushes, 0 cactoid, 0 wheat**;
   - Hell + nylium / soul farmland / overgrown netherrack: **spectre wheat** generates;
 - Spectre wheat biome test (separate run, synthetic Crimson Forest / Basalt Deltas / Soul Sand
-  Valley biomes): crimson forest + nylium **3 wheat**, basalt deltas + basalt **3**, soul valley
-  + soul sand **3**, Hell + netherrack **3**, Plains + stone **0**; 0 `canBlockStay` failures.
+  Valley biomes): crimson forest + nylium **2 wheat**, basalt deltas + basalt **0** (basalt is
+  not soil), soul valley + soul sand **2**, Hell + netherrack **2**, Plains + stone **0**;
+  0 `canBlockStay` failures.
 - Spectre wheat maturity test (separate run): all 5 generated plants had stage 7 and their drops
   contained the spectre wheat item, not just seeds.
 - Hoe test (separate run): a diamond hoe turned netherrack into tilled netherrack, turned nylium
