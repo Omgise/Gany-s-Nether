@@ -53,8 +53,9 @@ public class BonemealOnNetherCrops {
 						return;
 					}
 				}
+			} else if (event.block instanceof NetherCrop || event.block == ModBlocks.weepingPod) {
+				event.setCanceled(true);
+				return;
 			}
-		// Anything else (normal bone meal included) falls through to the vanilla IGrowable path,
-		// which grows NetherCrop / weeping pod normally.
 	}
 }
