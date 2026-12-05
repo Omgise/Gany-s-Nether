@@ -44,9 +44,11 @@ Now:
 - World generation never replaces the ground any more; each plant stays on the block below it.
 - Soil per plant (used by world generation and by the plant's own `canPlaceBlockOn` /
   `canBlockStay`, so nothing pops off after a neighbour update):
-  - **spectre wheat** — Netherlicious' Abyssal Oat soils: nylium, Netherlicious' soul farmland
-    and Biomes O' Plenty's overgrown netherrack (plain netherrack is rejected, as Abyssal Oat
-    rejects it); tilled netherrack still works for player farming;
+  - **spectre wheat** — only in the `Hell` biome or a soul-themed nether biome (biome name or
+    class name contains `soul`, e.g. Et Futurum / Netherlicious `Soul Sand Valley`). Soil:
+    Netherlicious' Abyssal Oat soils (nylium, soul farmland, BoP overgrown netherrack) plus
+    **soul sand / soul soil** for the soul biomes; plain netherrack is rejected, and tilled
+    netherrack still works for player farming;
   - **quarz berry bush, hell bush, wither shrub** — vanilla netherrack only, and only in the
     `Hell` biome (`BiomeGenBase.hell`; modded nether biomes such as Crimson Forest / Basalt
     Deltas / Soul Sand Valley are excluded);
@@ -105,6 +107,9 @@ A null-safety pass over the tile-entity blocks (`ExtendedSpawner`, `MagmaticCent
   - Hell + netherrack + lava: **blazing cactoids** and bushes generate, **0 spectre wheat**;
   - Plains + netherrack: **0 bushes, 0 cactoid, 0 wheat**;
   - Hell + nylium / soul farmland / overgrown netherrack: **spectre wheat** generates;
+- Spectre wheat biome test (separate run, synthetic `Soul Sand Valley` biome): soul biome +
+  soul sand produced **1 wheat**; Plains + soul sand produced **0**; Hell + soul sand produced
+  **1**; 0 `canBlockStay` failures.
   - 0 `canBlockStay` failures.
 - Reed lava test (separate run): `canPlaceBlockAt` is false without adjacent lava and true with
   it; 24 no-lava chunks produced **0 reeds**, 24 lava chunks produced **4 reeds**.

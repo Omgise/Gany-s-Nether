@@ -64,17 +64,17 @@ public final class NetherSoil {
 	}
 
 	/**
-	 * Generation soil of the spectre wheat, mirroring Netherlicious' Abyssal Oat: nylium,
-	 * Netherlicious' soul farmland and Biomes O' Plenty's overgrown netherrack. Plain netherrack
-	 * is deliberately not accepted (Abyssal Oat does not grow on it).
+	 * Generation soil of the spectre wheat: Netherlicious' Abyssal Oat soils (nylium, soul
+	 * farmland, overgrown netherrack) plus soul sand / soul soil for the soul-themed nether
+	 * biomes. Plain netherrack is not accepted.
 	 */
 	public static boolean isOatSoil(Block block) {
 		if (block == null)
 			return false;
-		if (isNylium(block))
+		if (block == Blocks.soul_sand || isNylium(block))
 			return true;
 
-		return contains(block, "soulfarmland") || contains(block, "soul_farmland") || contains(block, "overgrownnetherrack") || contains(block, "overgrown_netherrack");
+		return contains(block, "soulsoil") || contains(block, "soul_soil") || contains(block, "soulfarmland") || contains(block, "soul_farmland") || contains(block, "overgrownnetherrack") || contains(block, "overgrown_netherrack");
 	}
 
 	/**
