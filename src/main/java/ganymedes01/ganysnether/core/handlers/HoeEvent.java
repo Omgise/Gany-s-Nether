@@ -5,6 +5,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ganymedes01.ganysnether.GanysNether;
 import ganymedes01.ganysnether.ModBlocks;
 import ganymedes01.ganysnether.core.utils.HoeList;
+import ganymedes01.ganysnether.core.utils.NetherSoil;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraftforge.event.entity.player.UseHoeEvent;
@@ -20,7 +21,10 @@ public class HoeEvent {
 
 	@SubscribeEvent
 	public void onHoeUseEvent(UseHoeEvent event) {
-		if (GanysNether.shouldGenerateCrops && event.world.getBlock(event.x, event.y, event.z) == Blocks.netherrack)
+		Block ground = event.world.getBlock(event.x, event.y, event.z);
+		// Nylium counts too: hoeing it turns the block into Gany's tilled netherrack, same as
+		// netherrack, so the plants can be farmed on nylium patches as well.
+		if (GanysNether.shouldGenerateCrops && (ground == Blocks.netherrack || NetherSoil.isNylium(ground)))
 			if (event.current != null)
 				if (HoeList.canTillNetherrack(event.current.getItem())) {
 					event.world.setBlock(event.x, event.y, event.z, ModBlocks.tilledNetherrack);

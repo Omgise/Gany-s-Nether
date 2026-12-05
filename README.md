@@ -10,7 +10,7 @@ Adds blocks and functionalities related to the Nether, such as melting blocks in
 GTNH port (`mc1.7` branch)
 --------------------------
 
-This fork (`Omgise/Gany-s-Nether`, branch `mc1.7`) is the 1.7.10 GTNH build. Port version **1.9.4**
+This fork (`Omgise/Gany-s-Nether`, branch `mc1.7`) is the 1.7.10 GTNH build. Port version **1.9.5**
 (upstream was 1.8.3); version is fixed in `gradle.properties`, it is not derived from git tags.
 
 ### Build environment
@@ -61,9 +61,10 @@ Now:
     gravel and any `Material.rock` block; soul sand rejected) **plus the original lava-adjacent
     root rule**: it only generates (and keeps standing) next to lava. The soil list follows
     Netherlicious, the lava requirement stays Gany's.
-- Player farming is unchanged: seeds still have to be planted on tilled netherrack (hoe +
-  netherrack), and `TilledNetherrack` keeps its own lava-based wet/dry behaviour. Only
-  world-generated plants live on natural soil.
+- Player farming is unchanged except that the hoe now also tills **nylium** (Et Futurum /
+  Netherlicious) into tilled netherrack, alongside vanilla netherrack. Seeds still have to be
+  planted on tilled netherrack, and `TilledNetherrack` keeps its own lava-based wet/dry
+  behaviour. Only world-generated plants live on natural soil.
 - Fertilising is unchanged from upstream: **bone meal is intentionally inert** on these crops and
   `LivingSoul` advances them by one stage per use.
 
@@ -100,9 +101,9 @@ A null-safety pass over the tile-entity blocks (`ExtendedSpawner`, `MagmaticCent
 
 ### Verification
 
-- `gradlew build` → `build/libs/ganysnether-1.9.4.jar` (`-dev` / `-sources` alongside).
+- `gradlew build` → `build/libs/ganysnether-1.9.5.jar` (`-dev` / `-sources` alongside).
 - Dedicated dev server (`gradlew runServer`, EULA goes to `run/server/eula.txt`): reaches
-  `Done!`, loads `ganysnether 1.9.4` with NEI/CodeChickenCore, no mod errors.
+  `Done!`, loads `ganysnether 1.9.5` with NEI/CodeChickenCore, no mod errors.
 - Rules self-test (temporary classes, removed before commit), running `NetherWorldGen` over
   prepared nether chunks with the chunk biome array forced to `Hell` or `Plains`:
   - Hell + netherrack: bushes generate, **0 spectre wheat**;
@@ -114,6 +115,8 @@ A null-safety pass over the tile-entity blocks (`ExtendedSpawner`, `MagmaticCent
   0 `canBlockStay` failures.
 - Spectre wheat maturity test (separate run): all 5 generated plants had stage 7 and their drops
   contained the spectre wheat item, not just seeds.
+- Hoe test (separate run): a diamond hoe turned netherrack into tilled netherrack, turned nylium
+  into tilled netherrack, and left stone untouched.
   - 0 `canBlockStay` failures.
 - Reed lava test (separate run): `canPlaceBlockAt` is false without adjacent lava and true with
   it; 24 no-lava chunks produced **0 reeds**, 24 lava chunks produced **4 reeds**.
