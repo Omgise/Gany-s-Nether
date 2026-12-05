@@ -107,7 +107,9 @@ public class NetherWorldGen implements IWorldGenerator {
 										}
 										return;
 									case 1:
-										if (GanysNether.shouldGenerateSpectreWheat && isOatBiome(world, blockX, blockZ) && NetherSoil.isOatSoil(soil))
+										// In the Hell biome the floor is netherrack, so allow that there as
+										// well; the soul biomes use soul sand / soul soil / their soils.
+										if (GanysNether.shouldGenerateSpectreWheat && isOatBiome(world, blockX, blockZ) && (NetherSoil.isOatSoil(soil) || soil == Blocks.netherrack && isHellBiome(world, blockX, blockZ)))
 											world.setBlock(blockX, blockY, blockZ, ModBlocks.spectreWheat, rand.nextInt(7), 2);
 										return;
 									case 2:

@@ -78,11 +78,11 @@ public final class NetherSoil {
 	}
 
 	/**
-	 * Soil the spectre wheat can survive on: the Abyssal Oat soils plus Gany's tilled netherrack,
-	 * which is what the player uses for farming.
+	 * Soil the spectre wheat can survive on: the Abyssal Oat soils plus vanilla netherrack (Hell
+	 * biome generation) and Gany's tilled netherrack, which is what the player uses for farming.
 	 */
 	public static boolean isSpectreWheatSoil(Block block) {
-		return block == ModBlocks.tilledNetherrack || isOatSoil(block);
+		return block == ModBlocks.tilledNetherrack || block == Blocks.netherrack || isOatSoil(block);
 	}
 
 	private static boolean containsNylium(String value) {
