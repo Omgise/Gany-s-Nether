@@ -12,6 +12,7 @@ import ganymedes01.ganysnether.core.utils.Utils;
 import ganymedes01.ganysnether.lib.Strings;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockReed;
+import net.minecraft.block.material.Material;
 import net.minecraft.item.Item;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -56,7 +57,12 @@ public class GlowingReedCrop extends BlockReed implements IConfigurable {
 			return false;
 		else if (block == this)
 			return true;
-		return NetherSoil.isReedSoil(block);
+		if (!NetherSoil.isReedSoil(block))
+			return false;
+
+		// It is a reed: like the original mod (and like sugar cane next to water) it needs lava
+		// next to its root, on top of Netherlicious' soil list.
+		return world.getBlock(x - 1, y - 1, z).getMaterial() == Material.lava || world.getBlock(x + 1, y - 1, z).getMaterial() == Material.lava || world.getBlock(x, y - 1, z - 1).getMaterial() == Material.lava || world.getBlock(x, y - 1, z + 1).getMaterial() == Material.lava;
 	}
 
 	@Override

@@ -53,9 +53,10 @@ Now:
   - **blazing cactoid** — vanilla netherrack only, only in the `Hell` biome, and only when lava
     is next to it (the original rule, except that the ground is no longer replaced with
     netherrack);
-  - **glowing reed** — Netherlicious' Infernal Reed rules: netherrack, nylium, soul soil, gravel
-    and any `Material.rock` block (stone, blackstone, magma, nether brick, ...), no lava needed,
-    soul sand rejected (Infernal Reed rejects it too).
+  - **glowing reed** — Netherlicious' Infernal Reed soil list (netherrack, nylium, soul soil,
+    gravel and any `Material.rock` block; soul sand rejected) **plus the original lava-adjacent
+    root rule**: it only generates (and keeps standing) next to lava. The soil list follows
+    Netherlicious, the lava requirement stays Gany's.
 - Player farming is unchanged: seeds still have to be planted on tilled netherrack (hoe +
   netherrack), and `TilledNetherrack` keeps its own lava-based wet/dry behaviour. Only
   world-generated plants live on natural soil.
@@ -65,14 +66,14 @@ Now:
 - `gradlew build` → `build/libs/ganysnether-1.8.4.jar` (`-dev` / `-sources` alongside).
 - Dedicated dev server (`gradlew runServer`, EULA goes to `run/server/eula.txt`): reaches
   `Done!`, loads `ganysnether 1.8.4` with NEI/CodeChickenCore, no mod errors.
-- Rules self-test (temporary class, removed before commit), running `NetherWorldGen` over
+- Rules self-test (temporary classes, removed before commit), running `NetherWorldGen` over
   prepared nether chunks with the chunk biome array forced to `Hell` or `Plains`:
-  - Hell + netherrack, no lava: 7 plants, 5 bushes, **0 spectre wheat**;
-  - Hell + netherrack + lava: 12 plants, 7 bushes, **2 blazing cactoids**, **0 spectre wheat**;
-  - Plains + netherrack (with and without lava): reeds only, **0 bushes, 0 cactoid, 0 wheat**;
-  - Hell + nylium: 7 plants, **4 spectre wheat**, 0 bushes, 0 cactoid;
-  - Hell + soul farmland: 7 plants, **4 spectre wheat**;
-  - Hell + overgrown netherrack: 7 plants, **4 spectre wheat**;
+  - Hell + netherrack: bushes generate, **0 spectre wheat**;
+  - Hell + netherrack + lava: **blazing cactoids** and bushes generate, **0 spectre wheat**;
+  - Plains + netherrack: **0 bushes, 0 cactoid, 0 wheat**;
+  - Hell + nylium / soul farmland / overgrown netherrack: **spectre wheat** generates;
   - 0 `canBlockStay` failures.
+- Reed lava test (separate run): `canPlaceBlockAt` is false without adjacent lava and true with
+  it; 24 no-lava chunks produced **0 reeds**, 24 lava chunks produced **4 reeds**.
 - Reed soil checks (separate run): netherrack / nylium / stone / gravel / nether brick accepted,
   soul sand rejected — same set as Netherlicious' Infernal Reed.
