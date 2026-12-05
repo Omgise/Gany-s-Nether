@@ -40,7 +40,7 @@ public abstract class RecipeInput<T> {
 
 		@Override
 		public boolean matches(ItemStack target) {
-			return obj.stackSize <= target.stackSize && InventoryUtils.areStacksTheSame(obj, target, false);
+			return target != null && obj.stackSize <= target.stackSize && InventoryUtils.areStacksTheSame(obj, target, false);
 		}
 	}
 
@@ -57,7 +57,7 @@ public abstract class RecipeInput<T> {
 
 		@Override
 		public boolean matches(ItemStack target) {
-			return obj.size <= target.stackSize && InventoryUtils.isItemOre(target, obj.ore);
+			return target != null && obj.size <= target.stackSize && InventoryUtils.isItemOre(target, obj.ore);
 		}
 	}
 }

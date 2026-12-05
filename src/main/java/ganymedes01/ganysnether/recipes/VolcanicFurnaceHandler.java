@@ -164,6 +164,8 @@ public class VolcanicFurnaceHandler {
 	}
 
 	public static int getBurnTime(ItemStack stack) {
+		if (stack == null)
+			return 0;
 		if (burnTimes.containsKey(new UnsizedStack(stack)))
 			return burnTimes.get(new UnsizedStack(stack));
 		if (mapContainsKeys(oreBurnTimes, stack))

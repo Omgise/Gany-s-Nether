@@ -29,7 +29,10 @@ public abstract class InventoryBlock extends BlockContainer {
 
 	@Override
 	public int getComparatorInputOverride(World world, int x, int y, int z, int side) {
-		return Container.calcRedstoneFromInventory(Utils.getTileEntity(world, x, y, z, IInventory.class));
+		IInventory inventory = Utils.getTileEntity(world, x, y, z, IInventory.class);
+		// A block without its tile entity (chunk corruption, /setblock, another mod replacing the
+		// block) used to be fed straight into Container.calcRedstoneFromInventory and NPE'd.
+		return inventory == null ? 0 : Container.calcRedstoneFromInventory(inventory);
 	}
 
 	@Override

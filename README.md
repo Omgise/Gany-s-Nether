@@ -70,6 +70,30 @@ coffin could be placed on top of a fire block and appear to float one block abov
 netherrack. It now requires a solid top face (`World.isSideSolid(..., UP)`), so it only spawns on
 real ground.
 
+### Functional blocks / NPE hardening
+
+A null-safety pass over the tile-entity blocks (`ExtendedSpawner`, `MagmaticCentrifuge`,
+`Reproducer`, `ThermalSmelter`, `VolcanicFurnace`, `SoulChest`, `Undertaker`,
+`HorseArmourStand`):
+
+- container blocks (soul chest, undertaker, centrifuge, reproducer, thermal smelter, volcanic
+  furnace) used to feed a missing tile entity straight into
+  `Container.calcRedstoneFromInventory` when a comparator was next to them; it now returns 0;
+- the spawner's sneak-right-click upgrade list called `.getClass()` on `SpawnEggHelper.getEntity`
+  even when it returned null (eggs from mods it does not know about); it falls back to the item
+  name;
+- the centrifuge now no-ops when its recipe is null or an input slot is empty instead of
+  dereferencing the recipe; `RecipeInput.matches` treats a null target as "no match";
+- `SpawnerUpgrade` guards the tile entity retrieved right after `setBlock`, and its tooltip /
+  colour lookup no longer indexes `UpgradeType` with an out-of-range damage value;
+- the GUI handler returns no GUI when the tile entity is missing (server and client), instead of
+  constructing containers/guis around null;
+- `FuelHandler`, `VolcanicFurnaceHandler.getBurnTime`, `ReproducerRecipes` ("is this a spawn egg",
+  "egg → drop") all treat a null stack as "not applicable";
+- the volcanic furnace skips bucket filling when the container has no registered fluid data;
+- the spawner's tier colour is bounds-checked, and the thermal smelter's saved direction list
+  ignores invalid ordinals from NBT.
+
 ### Verification
 
 - `gradlew build` → `build/libs/ganysnether-1.8.4.jar` (`-dev` / `-sources` alongside).
@@ -92,3 +116,7 @@ real ground.
 - Fertiliser test (separate run): bone meal on a stage-0 spectre wheat returns false, leaves the
   stage unchanged and does not consume the item; `LivingSoul` advances exactly one stage and is
   consumed.
+- NPE test (separate run): comparator override on a reproducer with its tile entity removed
+  returns 0; the spawner guide with an unresolvable spawn egg (`spawn_egg` damage 200) builds
+  without throwing; `getRecipe(null, null)` returns null; null fuel / burn-time / egg helpers
+  return their safe defaults.

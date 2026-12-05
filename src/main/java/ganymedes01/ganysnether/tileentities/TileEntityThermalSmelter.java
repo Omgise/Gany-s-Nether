@@ -125,8 +125,11 @@ public class TileEntityThermalSmelter extends GanysInventory implements ISidedIn
 		super.readFromNBT(data);
 		dirs = new ArrayList<ForgeDirection>();
 		byte dirsSize = data.getByte("dirsSize");
-		for (byte i = 0; i < dirsSize; i++)
-			dirs.add(ForgeDirection.values()[data.getByte("dir" + i)]);
+		for (byte i = 0; i < dirsSize; i++) {
+			int ordinal = data.getByte("dir" + i);
+			if (ordinal >= 0 && ordinal < ForgeDirection.values().length)
+				dirs.add(ForgeDirection.values()[ordinal]);
+		}
 
 		cookTime = data.getInteger("cookTime");
 	}

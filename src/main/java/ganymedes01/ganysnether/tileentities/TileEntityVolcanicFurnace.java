@@ -128,7 +128,10 @@ public class TileEntityVolcanicFurnace extends GanysInventory implements ISidedI
 				}
 
 				if (shouldDrain) {
-					tank.drain(FluidContainerRegistry.getFluidForFilledItem(filledContainer).amount, true);
+					FluidStack fluid = FluidContainerRegistry.getFluidForFilledItem(filledContainer);
+					if (fluid == null)
+						return;
+					tank.drain(fluid.amount, true);
 					inventory[1].stackSize--;
 					if (inventory[1].stackSize <= 0)
 						inventory[1] = null;

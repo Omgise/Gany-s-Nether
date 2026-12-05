@@ -17,6 +17,8 @@ public class FuelHandler implements IFuelHandler {
 
 	@Override
 	public int getBurnTime(ItemStack fuel) {
+		if (fuel == null)
+			return 0;
 		if (GanysNether.enableMagmaticCentrifuge && fuel.getItem() == Item.getItemFromBlock(Blocks.fire))
 			return 8000;
 		return 0;

@@ -104,7 +104,8 @@ public class SpawnerUpgrade extends Item implements IConfigurable {
 					data.setBoolean("isWitherSkeleton", world.provider.isHellWorld);
 				world.setBlock(x, y, z, ModBlocks.extendedSpawner);
 				TileEntity tile = world.getTileEntity(x, y, z);
-				tile.readFromNBT(data);
+				if (tile != null)
+					tile.readFromNBT(data);
 				useItem(stack, player);
 				return true;
 			}
@@ -167,7 +168,10 @@ public class SpawnerUpgrade extends Item implements IConfigurable {
 	@SideOnly(Side.CLIENT)
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean isComplex) {
-		UpgradeType type = UpgradeType.values()[stack.getItemDamage()];
+		int meta = stack.getItemDamage();
+		if (meta < 0 || meta >= UpgradeType.values().length)
+			return;
+		UpgradeType type = UpgradeType.values()[meta];
 
 		if (type == UpgradeType.tierCoal)
 			list.add(StatCollector.translateToLocal("tooltip.ganysnether.firstUpgrade"));
@@ -198,7 +202,8 @@ public class SpawnerUpgrade extends Item implements IConfigurable {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public int getColorFromItemStack(ItemStack stack, int pass) {
-		return pass == 1 ? UpgradeType.values()[stack.getItemDamage()].getColour() : Utils.getColour(255, 255, 255);
+		int meta = stack.getItemDamage();
+		return pass == 1 && meta >= 0 && meta < UpgradeType.values().length ? UpgradeType.values()[meta].getColour() : Utils.getColour(255, 255, 255);
 	}
 
 	@Override

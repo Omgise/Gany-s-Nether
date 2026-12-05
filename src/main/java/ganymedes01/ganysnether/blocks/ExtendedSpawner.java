@@ -130,7 +130,7 @@ public class ExtendedSpawner extends BlockMobSpawner implements IConfigurable {
 	@SideOnly(Side.CLIENT)
 	public int colorMultiplier(IBlockAccess world, int x, int y, int z) {
 		TileEntityExtendedSpawner spawner = Utils.getTileEntity(world, x, y, z, TileEntityExtendedSpawner.class);
-		if (spawner != null)
+		if (spawner != null && spawner.logic.tier >= 0 && spawner.logic.tier < UpgradeType.values().length)
 			return UpgradeType.values()[spawner.logic.tier].getColour();
 		return super.colorMultiplier(world, x, y, z);
 	}

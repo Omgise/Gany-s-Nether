@@ -13,6 +13,7 @@ import ganymedes01.ganysnether.network.IPacketHandlingTile;
 import ganymedes01.ganysnether.network.packet.PacketTileEntity;
 import ganymedes01.ganysnether.network.packet.PacketTileEntity.TileData;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.item.ItemStack;
@@ -92,8 +93,14 @@ public class TileEntityExtendedSpawner extends TileEntity implements IPacketHand
 				String entityName;
 				if (egg.getItem() instanceof SkeletonSpawner)
 					entityName = egg.getItemDamage() == 1 ? Utils.getLocString("witherskeleton") : StatCollector.translateToLocal("entity." + EntityList.classToStringMapping.get(EntitySkeleton.class) + ".name");
-				else
-					entityName = StatCollector.translateToLocal("entity." + EntityList.classToStringMapping.get(SpawnEggHelper.getEntity(worldObj, xCoord, yCoord, zCoord, egg).getClass()) + ".name");
+				else {
+					Entity entity = SpawnEggHelper.getEntity(worldObj, xCoord, yCoord, zCoord, egg);
+					if (entity != null)
+						entityName = StatCollector.translateToLocal("entity." + EntityList.classToStringMapping.get(entity.getClass()) + ".name");
+					else
+						// Eggs from mods SpawnEggHelper does not know about used to NPE here.
+						entityName = egg.getDisplayName();
+				}
 				list.add(entityName);
 			}
 

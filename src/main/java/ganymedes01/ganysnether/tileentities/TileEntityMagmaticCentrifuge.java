@@ -121,6 +121,8 @@ public class TileEntityMagmaticCentrifuge extends GanysInventory implements ISid
 
 	private void centrifuge() {
 		CentrifugeRecipe recipe = MagmaticCentrifugeRecipes.INSTANCE.getRecipe(inventory[MATERIAL_SLOT_1], inventory[MATERIAL_SLOT_2]);
+		if (recipe == null || inventory[MATERIAL_SLOT_1] == null || inventory[MATERIAL_SLOT_2] == null)
+			return;
 		if (tank.getFluidAmount() < recipe.getLavaAmount())
 			return;
 

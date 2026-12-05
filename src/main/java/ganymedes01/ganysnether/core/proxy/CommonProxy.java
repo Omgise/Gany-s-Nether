@@ -94,6 +94,8 @@ public class CommonProxy implements IGuiHandler {
 	@Override
 	public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
 		TileEntity tile = world.getTileEntity(x, y, z);
+		if (tile == null)
+			return null;
 		switch (ID) {
 			case GUIsID.VOLCANIC_FURNACE:
 				return new ContainerVolcanicFurnace(player.inventory, (TileEntityVolcanicFurnace) tile);
@@ -113,6 +115,8 @@ public class CommonProxy implements IGuiHandler {
 	@Override
 	public Object getClientGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
 		TileEntity tile = world.getTileEntity(x, y, z);
+		if (tile == null)
+			return null;
 		switch (ID) {
 			case GUIsID.VOLCANIC_FURNACE:
 				return new GuiVolcanicFurnace(player.inventory, (TileEntityVolcanicFurnace) tile);
