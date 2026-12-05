@@ -63,6 +63,28 @@ public final class NetherSoil {
 		return block == ModBlocks.tilledNetherrack || block == Blocks.netherrack;
 	}
 
+	/**
+	 * Generation soil of the spectre wheat, mirroring Netherlicious' Abyssal Oat: nylium,
+	 * Netherlicious' soul farmland and Biomes O' Plenty's overgrown netherrack. Plain netherrack
+	 * is deliberately not accepted (Abyssal Oat does not grow on it).
+	 */
+	public static boolean isOatSoil(Block block) {
+		if (block == null)
+			return false;
+		if (isNylium(block))
+			return true;
+
+		return contains(block, "soulfarmland") || contains(block, "soul_farmland") || contains(block, "overgrownnetherrack") || contains(block, "overgrown_netherrack");
+	}
+
+	/**
+	 * Soil the spectre wheat can survive on: the Abyssal Oat soils plus Gany's tilled netherrack,
+	 * which is what the player uses for farming.
+	 */
+	public static boolean isSpectreWheatSoil(Block block) {
+		return block == ModBlocks.tilledNetherrack || isOatSoil(block);
+	}
+
 	private static boolean containsNylium(String value) {
 		return value != null && value.toLowerCase(Locale.ROOT).contains("nylium");
 	}

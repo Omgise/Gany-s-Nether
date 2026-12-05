@@ -44,7 +44,9 @@ Now:
 - World generation never replaces the ground any more; each plant stays on the block below it.
 - Soil per plant (used by world generation and by the plant's own `canPlaceBlockOn` /
   `canBlockStay`, so nothing pops off after a neighbour update):
-  - **spectre wheat** — vanilla netherrack or nylium;
+  - **spectre wheat** — Netherlicious' Abyssal Oat soils: nylium, Netherlicious' soul farmland
+    and Biomes O' Plenty's overgrown netherrack (plain netherrack is rejected, as Abyssal Oat
+    rejects it); tilled netherrack still works for player farming;
   - **quarz berry bush, hell bush, wither shrub** — vanilla netherrack only, and only in the
     `Hell` biome (`BiomeGenBase.hell`; modded nether biomes such as Crimson Forest / Basalt
     Deltas / Soul Sand Valley are excluded);
@@ -63,20 +65,14 @@ Now:
 - `gradlew build` → `build/libs/ganysnether-1.8.4.jar` (`-dev` / `-sources` alongside).
 - Dedicated dev server (`gradlew runServer`, EULA goes to `run/server/eula.txt`): reaches
   `Done!`, loads `ganysnether 1.8.4` with NEI/CodeChickenCore, no mod errors.
-- World-gen self-test (temporary class, removed before commit), running `NetherWorldGen` over
-  prepared nether chunks:
-  - synthetic nylium chunks, 24 with and without lava: 6 plants, **0 bushes, 0 cactoid** — only
-    spectre wheat and glowing reed grow there;
-  - plain netherrack without lava, 12 chunks: 9 plants, **0 cactoid**, bushes present;
-  - plain netherrack with lava, 24 chunks: 17 plants including **2 blazing cactoids** and the
-    three bush types;
-  - no plant on tilled netherrack, no `canBlockStay` failure.
-- Biome self-test (temporary class, removed before commit): forced a chunk's biome array to
-  `Hell` vs `Plains` and ran the generator on netherrack:
-  - Hell, no lava: 8 plants, **4 bushes** (2 quarz, 2 hell), 2 spectre wheat, 2 reeds;
-  - Plains, no lava: 4 plants (spectre wheat + reed only), **0 bushes**;
-  - Hell, with lava: 22 plants, **7 blazing cactoids**, 7 bushes;
-  - Plains, with lava: 3 plants (spectre wheat + reed), **0 cactoids**;
+- Rules self-test (temporary class, removed before commit), running `NetherWorldGen` over
+  prepared nether chunks with the chunk biome array forced to `Hell` or `Plains`:
+  - Hell + netherrack, no lava: 7 plants, 5 bushes, **0 spectre wheat**;
+  - Hell + netherrack + lava: 12 plants, 7 bushes, **2 blazing cactoids**, **0 spectre wheat**;
+  - Plains + netherrack (with and without lava): reeds only, **0 bushes, 0 cactoid, 0 wheat**;
+  - Hell + nylium: 7 plants, **4 spectre wheat**, 0 bushes, 0 cactoid;
+  - Hell + soul farmland: 7 plants, **4 spectre wheat**;
+  - Hell + overgrown netherrack: 7 plants, **4 spectre wheat**;
   - 0 `canBlockStay` failures.
 - Reed soil checks (separate run): netherrack / nylium / stone / gravel / nether brick accepted,
   soul sand rejected — same set as Netherlicious' Infernal Reed.

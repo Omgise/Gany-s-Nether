@@ -4,8 +4,10 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.ganysnether.GanysNether;
 import ganymedes01.ganysnether.ModItems;
+import ganymedes01.ganysnether.core.utils.NetherSoil;
 import ganymedes01.ganysnether.core.utils.Utils;
 import ganymedes01.ganysnether.lib.Strings;
+import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.item.Item;
 import net.minecraft.util.IIcon;
@@ -24,6 +26,11 @@ public class SpectreWheatCrop extends NetherCrop {
 
 	public SpectreWheatCrop() {
 		setBlockName(Utils.getUnlocalisedName(Strings.Blocks.SPECTRE_WHEAT_BLOCK_NAME));
+	}
+
+	@Override
+	protected boolean canPlaceBlockOn(Block block) {
+		return NetherSoil.isSpectreWheatSoil(block);
 	}
 
 	@Override

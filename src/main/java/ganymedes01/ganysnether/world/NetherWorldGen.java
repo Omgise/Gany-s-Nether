@@ -88,12 +88,12 @@ public class NetherWorldGen implements IWorldGenerator {
 								Block soil = world.getBlock(blockX, blockY - 1, blockZ);
 
 								// Plants stay on the block they generate on: no netherrack / tilled
-								// netherrack is placed underneath any more. Spectre wheat grows on
-								// netherrack or nylium, the bushes (quarz berry, hell bush, wither
-								// shrub) only on vanilla netherrack in the Hell biome, the blazing
-								// cactoid only on netherrack next to lava in the Hell biome, and the
-								// glowing reed follows Netherlicious' Infernal Reed soil list.
-								boolean naturalSoil = NetherSoil.isNaturalNetherSoil(soil);
+								// netherrack is placed underneath any more. Spectre wheat follows
+								// Netherlicious' Abyssal Oat soils (nylium, soul farmland, overgrown
+								// netherrack), the bushes (quarz berry, hell bush, wither shrub) only
+								// on vanilla netherrack in the Hell biome, the blazing cactoid only on
+								// netherrack next to lava in the Hell biome, and the glowing reed follows
+								// Netherlicious' Infernal Reed soil list.
 								switch (rand.nextInt(6)) {
 									case 0:
 										if (GanysNether.shouldGenerateGlowingReed && ModBlocks.glowingReed.canPlaceBlockAt(world, blockX, blockY, blockZ)) {
@@ -103,7 +103,7 @@ public class NetherWorldGen implements IWorldGenerator {
 										}
 										return;
 									case 1:
-										if (GanysNether.shouldGenerateSpectreWheat && naturalSoil)
+										if (GanysNether.shouldGenerateSpectreWheat && NetherSoil.isOatSoil(soil))
 											world.setBlock(blockX, blockY, blockZ, ModBlocks.spectreWheat, rand.nextInt(7), 2);
 										return;
 									case 2:
