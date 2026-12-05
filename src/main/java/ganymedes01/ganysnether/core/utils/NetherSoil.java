@@ -90,14 +90,14 @@ public final class NetherSoil {
 	}
 
 	/**
-	 * Soil of the glowing reed, mirroring Netherlicious' Infernal Reed: netherrack, nylium,
-	 * soul soil, gravel and anything with the rock material (blackstone, magma, nether brick,
-	 * plain stone, ...). No lava required.
+	 * Soil of the glowing reed, mirroring Netherlicious' Infernal Reed: netherrack, soul sand,
+	 * soul soil, nylium, gravel and anything with the rock material (blackstone, magma, nether
+	 * brick, plain stone, ...). The block itself still requires lava next to its root.
 	 */
 	public static boolean isReedSoil(Block block) {
 		if (block == null)
 			return false;
-		if (block == Blocks.netherrack || block instanceof BlockGravel)
+		if (block == Blocks.netherrack || block == Blocks.soul_sand || block instanceof BlockGravel)
 			return true;
 		if (block.getMaterial() == Material.rock)
 			return true;
