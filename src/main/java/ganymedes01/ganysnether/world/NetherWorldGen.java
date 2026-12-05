@@ -1,6 +1,5 @@
 package ganymedes01.ganysnether.world;
 
-import java.util.Locale;
 import java.util.Random;
 
 import cpw.mods.fml.common.IWorldGenerator;
@@ -107,11 +106,12 @@ public class NetherWorldGen implements IWorldGenerator {
 										}
 										return;
 									case 1:
-										// In the Hell biome the floor is netherrack, so allow that there as
-										// well; the soul biomes use soul sand / soul soil / their soils.
+										// Spectre wheat follows the nether floor: netherrack everywhere,
+										// plus nylium / soul farmland / soul sand / soul soil / basalt /
+										// blackstone (crimson forest, soul sand valley, basalt deltas).
 										// Generated mature (meta 7) so it can be harvested right away,
 										// like Netherlicious' Abyssal Oat patch.
-										if (GanysNether.shouldGenerateSpectreWheat && isOatBiome(world, blockX, blockZ) && (NetherSoil.isOatSoil(soil) || soil == Blocks.netherrack && isHellBiome(world, blockX, blockZ)))
+										if (GanysNether.shouldGenerateSpectreWheat && (NetherSoil.isOatSoil(soil) || soil == Blocks.netherrack))
 											world.setBlock(blockX, blockY, blockZ, ModBlocks.spectreWheat, 7, 2);
 										return;
 									case 2:
@@ -167,25 +167,8 @@ public class NetherWorldGen implements IWorldGenerator {
 		return biome == BiomeGenBase.hell || biome != null && "Hell".equals(biome.biomeName);
 	}
 
-	/**
-	 * Soul-themed nether biomes (Soul Sand Valley from Et Futurum / Netherlicious, and any other
-	 * mod that names its biome after soul sand/soil).
-	 */
-	static boolean isSoulBiome(BiomeGenBase biome) {
-		if (biome == null)
-			return false;
-		String name = biome.biomeName == null ? "" : biome.biomeName.toLowerCase(Locale.ROOT);
-		String className = biome.getClass().getName().toLowerCase(Locale.ROOT);
-		return name.contains("soul") || className.contains("soul");
-	}
-
 	private boolean isHellBiome(World world, int x, int z) {
 		return isHellBiome(world.getBiomeGenForCoords(x, z));
-	}
-
-	private boolean isOatBiome(World world, int x, int z) {
-		BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
-		return isHellBiome(biome) || isSoulBiome(biome);
 	}
 
 	private void generateUndertakerWithRandomContents(World world, int x, int y, int z, Random rand) {
