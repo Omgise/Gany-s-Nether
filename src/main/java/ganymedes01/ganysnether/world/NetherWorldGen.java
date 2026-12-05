@@ -109,8 +109,10 @@ public class NetherWorldGen implements IWorldGenerator {
 									case 1:
 										// In the Hell biome the floor is netherrack, so allow that there as
 										// well; the soul biomes use soul sand / soul soil / their soils.
+										// Generated mature (meta 7) so it can be harvested right away,
+										// like Netherlicious' Abyssal Oat patch.
 										if (GanysNether.shouldGenerateSpectreWheat && isOatBiome(world, blockX, blockZ) && (NetherSoil.isOatSoil(soil) || soil == Blocks.netherrack && isHellBiome(world, blockX, blockZ)))
-											world.setBlock(blockX, blockY, blockZ, ModBlocks.spectreWheat, rand.nextInt(7), 2);
+											world.setBlock(blockX, blockY, blockZ, ModBlocks.spectreWheat, 7, 2);
 										return;
 									case 2:
 										if (GanysNether.shouldGenerateQuarzBerryBush && soil == Blocks.netherrack && isHellBiome(world, blockX, blockZ))
